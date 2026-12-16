@@ -9,3 +9,10 @@ describe('format', () => {
   test('desconto inteiro', () => expect(discountPct(3450, 3599)).toBe(4));
   test('sem preço antigo = 0', () => expect(discountPct(3450, null)).toBe(0));
 });
+
+import { splitName } from '../src/lib/format.js';
+test('separa marca e modelo do nome do produto', () => {
+  expect(splitName('Carretilha Bates Hundo 100 Esquerda 8.1:1')).toEqual({ brand: 'Bates', model: 'Hundo 100' });
+  expect(splitName('Carretilha bates salty hundo 100 esquerda 7.1:1')).toEqual({ brand: 'Bates', model: 'Salty Hundo 100' });
+  expect(splitName('Carretilha KastKing Royale Legend II Esquerda')).toEqual({ brand: 'KastKing', model: 'Royale Legend II' });
+});
