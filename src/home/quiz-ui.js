@@ -3,6 +3,7 @@ import { recommend } from '../lib/quiz.js';
 import { brl, pix, splitName } from '../lib/format.js';
 import { gsap, prefersReducedMotion } from '../ui/scroll.js';
 import { PDP_ID } from './showcase.js';
+import { mainPhoto } from '../lib/photos.js';
 
 const STEPS = [
   { key: 'species', q: 'O que você quer fisgar?', opts: [['tucunare', 'Tucunaré'], ['robalo', 'Robalo'], ['traira', 'Traíra'], ['black-bass', 'Black bass']] },
@@ -64,7 +65,7 @@ export function initQuiz(el, base) {
       <p class="mono quiz-for">${LABEL[answers.species]} · ${LABEL[answers.env]} · manivela ${LABEL[answers.hand].toLowerCase()}</p>
       <p class="quiz-verdict">${top.exact ? 'Seu setup ideal' : 'O mais próximo para a sua pescaria'}</p>
       <div class="quiz-result">
-        <img src="${base}${p.image}" alt="${p.name}" width="900" height="900">
+        <div class="quiz-photo"><img src="${base}${mainPhoto(p)}" alt="${p.name}" width="1000" height="1000"></div>
         <div>
           <p class="mono mute">${brand}${p.ratio ? ` · ${p.ratio}` : ''}</p>
           <h3 class="display quiz-name">${model}</h3>

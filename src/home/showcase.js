@@ -1,6 +1,9 @@
 import products from '../data/products.json';
 import { brl, pix, discountPct, splitName } from '../lib/format.js';
 import { gsap, prefersReducedMotion } from '../ui/scroll.js';
+import { photosFor } from '../lib/photos.js';
+import { viewerMarkup, initViewer } from '../ui/depth-viewer.js';
+import { angleForProgress } from '../lib/viewer.js';
 
 export const PDP_ID = 'carretilha-bates-hundo-100-esquerda-8-1-1';
 
@@ -12,7 +15,8 @@ export function reelCard(p, i, total, base) {
   return `
   <article class="reel${p.inStock ? '' : ' is-out'}">
     <div class="reel-media">
-      <img src="${base}${p.image}" alt="${p.name}" loading="lazy" width="900" height="900">
+      <span class="reel-ghost display" aria-hidden="true">${model}</span>
+      ${viewerMarkup(photosFor(p), base, p.name)}
       <span class="reel-index mono">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>
       ${!p.inStock ? '<span class="reel-tag mono">Esgotado</span>' : off ? `<span class="reel-tag reel-tag--amber mono">−${off}%</span>` : ''}
     </div>
@@ -52,9 +56,22 @@ export function showcaseMarkup(base) {
 }
 
 export function initShowcase(el) {
+  const cards = [...el.querySelectorAll('.reel')].map((card) => ({
+    card, ghost: card.querySelector('.reel-ghost'), viewer: initViewer(card.querySelector('.dv')),
+  }));
   if (prefersReducedMotion()) { el.classList.add('is-native'); return; }
   const track = el.querySelector('.showcase-track');
   const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+  // Cada carretilha "gira" (troca de ângulo real) enquanto atravessa a tela; o nome ao fundo anda em sentido contrário.
+  const update = () => {
+    const vw = window.innerWidth;
+    for (const { card, ghost, viewer } of cards) {
+      const r = card.getBoundingClientRect();
+      const t = 1 - (r.left + r.width / 2) / vw; // 0 entrando pela direita → 1 saindo pela esquerda
+      viewer.setAngle(angleForProgress(t * 0.9 + 0.05, viewer.count));
+      ghost.style.transform = `translate3d(${(t - 0.5) * 60}%, 0, 0)`;
+    }
+  };
   gsap.to(track, {
     x: () => -dist(),
     ease: 'none',
@@ -66,5 +83,7 @@ export function initShowcase(el) {
       scrub: 0.6,
       invalidateOnRefresh: true,
     },
+    onUpdate: update,
   });
+  update();
 }
