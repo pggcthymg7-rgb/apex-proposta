@@ -44,10 +44,9 @@ export function showcaseMarkup(base) {
     <div class="showcase-pin">
       <div class="showcase-track">
         <header class="showcase-intro">
-          <p class="mono amber">05 — A coleção</p>
           <h2 class="display" id="vitrine-title">Carretilhas<br>que decidem<br>a pescaria.</h2>
           <p class="mute">Bates e KastKing selecionadas por quem pesca. Envio em até 24h úteis.</p>
-          <p class="mono showcase-swipe mute" aria-hidden="true">Continue rolando →</p>
+          <p class="mono showcase-swipe mute" aria-hidden="true">Continue rolando <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
         </header>
         ${reels.map((p, i) => reelCard(p, i, reels.length, base)).join('')}
       </div>

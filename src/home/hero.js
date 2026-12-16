@@ -21,7 +21,7 @@ export function heroMarkup() {
         <a class="btn" href="#vitrine">Ver carretilhas</a>
       </div>
       <div class="hero-hud mono" aria-hidden="true">
-        <span class="hero-hint">Role para lançar</span>
+        <span class="hero-hint">Role para lançar <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <span class="hero-time"><b>00:00</b> / 00:16</span>
       </div>
       <div class="hero-bar" aria-hidden="true"><i></i></div>

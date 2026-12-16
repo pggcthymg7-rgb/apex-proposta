@@ -13,7 +13,7 @@
 .pdp-viewer { position: absolute; left: 0; right: 0; top: 27%; height: 40%; }
 .pdp-title { position: absolute; top: calc(env(safe-area-inset-top) + 84px); left: var(--pad); right: var(--pad); display: grid; gap: 8px; }
 .pdp-title p { margin: 0; }
-.pdp-title h1 { margin: 0; font-size: clamp(52px, 14vw, 132px); }
+.pdp-title h1 { margin: 0; font-size: clamp(52px, 14vw, 7rem); }
 .pdp-back { min-height: 44px; display: inline-flex; align-items: center; color: var(--c-mute); }
 .pdp-features { list-style: none; margin: 0; padding: 0; position: absolute; left: var(--pad); right: var(--pad); bottom: calc(env(safe-area-inset-bottom) + 112px); height: 92px; }
 .pdp-features li { position: absolute; inset: 0; display: grid; gap: 6px; align-content: end; opacity: 0; transform: translateY(10px); transition: opacity .15s linear, transform .15s linear; }
@@ -34,7 +34,7 @@
 .pdp-buy-inner { padding: clamp(56px, 10vw, 110px) var(--pad); display: grid; gap: 14px; max-width: 760px; }
 .pdp-buy .mono.amber, .pdp-buy .amber { color: #8a6514; }
 .pdp-buy h2 { margin: 0; font-size: clamp(40px, 10vw, 80px); }
-.pdp-buy h2 .mute { color: #8a877f; }
+.pdp-buy h2 .mute { color: #6b6860; }
 .pdp-price { margin: 6px 0 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
 .pdp-price strong { font: 600 clamp(32px, 8vw, 44px)/1 var(--f-body); letter-spacing: -0.02em; }
 .pdp-pix { margin: 0; font-size: 17px; }

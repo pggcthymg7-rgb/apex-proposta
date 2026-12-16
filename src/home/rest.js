@@ -9,7 +9,6 @@ export function restMarkup(base) {
   return `
   <section class="cats" id="categorias" aria-labelledby="cats-title">
     <header class="sec-head reveal">
-      <p class="mono amber">07 — Além da carretilha</p>
       <h2 class="display" id="cats-title">O resto do<br>equipamento.</h2>
     </header>
     <div class="cats-grid">
@@ -29,21 +28,19 @@ export function restMarkup(base) {
 
   <section class="why" aria-labelledby="why-title">
     <header class="sec-head reveal">
-      <p class="mono">08 — Por que a Apex</p>
       <h2 class="display" id="why-title">Comprar de quem<br>está na água.</h2>
     </header>
     <ol class="why-list">
-      <li class="reveal"><span class="mono">01</span><h3 class="display">Entrega rápida</h3><p>Pedidos enviados em até 24h úteis para todo o Brasil.</p></li>
-      <li class="reveal"><span class="mono">02</span><h3 class="display">30 dias de garantia</h3><p>30 dias de garantia em todos os produtos da loja.</p></li>
-      <li class="reveal"><span class="mono">03</span><h3 class="display">Atendimento humano</h3><p>Fale direto com quem entende de pesca pelo WhatsApp.</p></li>
-      <li class="reveal"><span class="mono">04</span><h3 class="display">Especialistas em pesca</h3><p>Nossa equipe é formada por pescadores apaixonados.</p></li>
+      <li class="reveal"><h3 class="display">Entrega rápida</h3><p>Pedidos enviados em até 24h úteis para todo o Brasil.</p></li>
+      <li class="reveal"><h3 class="display">30 dias de garantia</h3><p>30 dias de garantia em todos os produtos da loja.</p></li>
+      <li class="reveal"><h3 class="display">Atendimento humano</h3><p>Fale direto com quem entende de pesca pelo WhatsApp.</p></li>
+      <li class="reveal"><h3 class="display">Especialistas em pesca</h3><p>Nossa equipe é formada por pescadores apaixonados.</p></li>
     </ol>
     <p class="why-ship reveal"><span class="mono">Frete grátis</span> nas compras a partir de <strong>R$ 200,00</strong></p>
   </section>
 
   <section class="news" aria-labelledby="news-title">
     <div class="news-inner reveal">
-      <p class="mono amber">09 — Fique por dentro</p>
       <h2 class="display" id="news-title">Ofertas antes<br>de todo mundo.</h2>
       <p class="mute">Promoções exclusivas, novidades e dicas de pesca direto no seu e-mail.</p>
       <form class="news-form" data-demo="newsletter">

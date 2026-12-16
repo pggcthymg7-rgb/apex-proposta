@@ -18,8 +18,8 @@
 .hero-act--2, .hero-act--3, .hero-act--4 { opacity: 0; visibility: hidden; }
 .hero.is-static .hero-act--1, .hero.is-static .hero-act--2, .hero.is-static .hero-act--3 { display: none; }
 .hero.is-static .hero-act--4 { opacity: 1; visibility: visible; }
-.hero-title { margin: 0; font-size: clamp(56px, 15vw, 176px); }
-.hero-line { margin: 0; font-size: clamp(40px, 10vw, 112px); }
+.hero-title { margin: 0; font-size: clamp(56px, 15vw, 8rem); }
+.hero-line { margin: 0; font-size: clamp(40px, 10vw, 6rem); }
 .hero-act--4 .hero-line { font-size: clamp(34px, 7.4vw, 88px); }
 .hero-act--4 .btn { justify-self: start; margin-top: 8px; }
 .hero-hud {
@@ -28,8 +28,9 @@
   display: flex; justify-content: space-between; color: rgba(242,239,232,.7);
 }
 .hero-hud b { color: var(--c-paper); font-weight: 500; }
-.hero-hint::after { content: ' ↓'; display: inline-block; animation: nudge 1.6s var(--ease-out) infinite; }
-@keyframes nudge { 50% { transform: translateY(4px); } }
+.hero-hint { display: inline-flex; align-items: center; gap: 6px; }
+.hero-hint .ico { width: 14px; height: 14px; transform: rotate(90deg); animation: nudge 1.6s var(--ease-out) infinite; }
+@keyframes nudge { 50% { transform: rotate(90deg) translateX(4px); } }
 .hero-bar { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(max(env(safe-area-inset-bottom), 16px) + 10px); height: 1px; background: rgba(242,239,232,.18); }
 .hero-bar i { display: block; height: 100%; background: var(--c-amber); transform-origin: left; transform: scaleX(0); }
 .hero.is-static .hero-hud, .hero.is-static .hero-bar { display: none; }
@@ -88,7 +89,7 @@
 }
 .quiz-head { text-align: center; display: grid; gap: 14px; max-width: 760px; }
 .quiz-head .mono { color: #8a6514; }
-.quiz-head h2 { margin: 0; font-size: clamp(44px, 11vw, 104px); }
+.quiz-head h2 { margin: 0; font-size: clamp(44px, 11vw, 6rem); }
 .quiz-head p:not(.mono) { margin: 0; font-size: 17px; color: #4a4843; }
 .quiz-card {
   width: min(100%, 640px); background: #fff; border-radius: 26px; padding: clamp(22px, 5vw, 40px);
@@ -106,7 +107,7 @@
   font: 500 18px/1.2 var(--f-body); color: var(--c-ink); background: var(--c-paper);
   transition: background .25s, border-color .25s, transform .25s var(--ease-out);
 }
-.quiz-opt span { color: #8a6514; transition: transform .3s var(--ease-out); }
+.quiz-opt span { display: inline-flex; color: #8a6514; transition: transform .3s var(--ease-out); }
 .quiz-opt:hover { border-color: var(--c-ink); }
 .quiz-opt:hover span { transform: translateX(4px); }
 .quiz-opt:active { transform: scale(.98); background: var(--c-amber); }
@@ -125,12 +126,12 @@
 .quiz-alt-h { margin: 4px 0 0; color: #6b6860; }
 .quiz-alts { list-style: none; margin: -6px 0 0; padding: 0; display: grid; }
 .quiz-alts li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--c-line-ink); font-size: 15px; }
-.quiz-note { color: #8a877f; }
+.quiz-note { color: #6b6860; }
 @media (min-width: 640px) { .quiz-result { grid-template-columns: 220px minmax(0, 1fr); } .quiz-photo { aspect-ratio: 1; } }
 
 /* ---------- Seções comuns ---------- */
 .sec-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 6vw, 56px); }
-.sec-head h2 { margin: 0; font-size: clamp(44px, 11vw, 104px); }
+.sec-head h2 { margin: 0; font-size: clamp(44px, 11vw, 6rem); }
 
 /* ---------- CATEGORIAS ---------- */
 .cats { padding: clamp(72px, 14vw, 160px) var(--pad); background: var(--c-ink); }
@@ -159,8 +160,7 @@
 }
 .why .sec-head .mono { color: #8a6514; }
 .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.why-list li { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 6px; padding: 24px 0; border-top: 1px solid var(--c-line-ink); }
-.why-list .mono { color: #8a6514; padding-top: 8px; grid-row: span 2; }
+.why-list li { display: grid; row-gap: 6px; padding: 24px 0; border-top: 1px solid var(--c-line-ink); }
 .why-list h3 { margin: 0; font-size: clamp(28px, 7vw, 44px); }
 .why-list p { margin: 0; color: #4a4843; font-size: 17px; }
 .why-ship { margin: 32px 0 0; padding: 18px 20px; border-radius: 16px; background: var(--c-ink); color: var(--c-paper); font-size: 17px; }
@@ -194,3 +194,7 @@
 .foot-wa { justify-self: start; }
 .foot-wa svg { width: 20px; height: 20px; }
 .foot-copy { margin: 0; line-height: 1.8; }
+
+.ico { width: 18px; height: 18px; flex: none; }
+.showcase-swipe { display: inline-flex; align-items: center; gap: 8px; }
+.showcase-swipe .ico { width: 14px; height: 14px; }

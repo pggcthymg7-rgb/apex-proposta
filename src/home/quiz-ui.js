@@ -16,7 +16,6 @@ export function quizMarkup() {
   return `
   <section class="quiz" id="setup" aria-labelledby="quiz-title">
     <div class="quiz-head">
-      <p class="mono">06 — Monte seu setup</p>
       <h2 class="display" id="quiz-title">Qual carretilha é a sua?</h2>
       <p>Três perguntas. A gente indica a carretilha certa para a sua pescaria.</p>
     </div>
@@ -42,7 +41,7 @@ export function initQuiz(el, base) {
       <h3 class="display quiz-q">${s.q}</h3>
       ${s.hint ? `<p class="quiz-hint">${s.hint}</p>` : ''}
       <div class="quiz-opts" role="group" aria-label="${s.q}">
-        ${s.opts.map(([v, l]) => `<button class="quiz-opt" data-v="${v}">${l}<span aria-hidden="true">→</span></button>`).join('')}
+        ${s.opts.map(([v, l]) => `<button class="quiz-opt" data-v="${v}">${l}<span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}
       </div>
       ${n > 0 ? '<button class="quiz-back mono" data-back>← Voltar</button>' : ''}`);
     card.onclick = (e) => {
