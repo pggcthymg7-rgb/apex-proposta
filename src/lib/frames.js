@@ -45,3 +45,8 @@ export function drawCover(ctx, img, w, h) {
   const dw = img.width * s, dh = img.height * s;
   ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
 }
+
+// Um quadro mais próximo do atual chegou? (o mostrado deixou de ser o melhor)
+export function needsRedraw(current, loaded, shown) {
+  return nearestLoaded(current, loaded) !== shown;
+}

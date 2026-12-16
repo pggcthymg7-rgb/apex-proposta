@@ -2,7 +2,7 @@
 .pdp-hero { height: 420svh; position: relative; }
 .pdp-hero.is-static { height: auto; }
 .pdp-stage {
-  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  position: sticky; top: 0; height: 100svh; height: 100lvh; overflow: hidden;
   background: radial-gradient(90% 70% at 50% 55%, #2b2721 0%, #141412 55%, var(--c-ink) 100%);
 }
 .pdp-hero.is-static .pdp-stage { position: relative; }
@@ -15,7 +15,7 @@
 .pdp-title p { margin: 0; }
 .pdp-title h1 { margin: 0; font-size: clamp(52px, 14vw, 7rem); }
 .pdp-back { min-height: 44px; display: inline-flex; align-items: center; color: var(--c-mute); }
-.pdp-features { list-style: none; margin: 0; padding: 0; position: absolute; left: var(--pad); right: var(--pad); bottom: calc(env(safe-area-inset-bottom) + 112px); height: 92px; }
+.pdp-features { list-style: none; margin: 0; padding: 0; position: absolute; left: var(--pad); right: var(--pad); bottom: calc(env(safe-area-inset-bottom) + 112px + var(--tb)); height: 92px; }
 .pdp-features li { position: absolute; inset: 0; display: grid; gap: 6px; align-content: end; opacity: 0; transform: translateY(10px); transition: opacity .15s linear, transform .15s linear; }
 .pdp-features li.is-on { opacity: 1; transform: none; transition: opacity .5s .15s var(--ease-out), transform .6s .15s var(--ease-out); }
 .pdp-features p { margin: 0; font-size: 17px; max-width: 34ch; }

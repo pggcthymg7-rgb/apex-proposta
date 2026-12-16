@@ -1,5 +1,5 @@
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../ui/scroll.js';
-import { frameForProgress, nearestLoaded, loadOrder, drawCover } from '../lib/frames.js';
+import { frameForProgress, nearestLoaded, needsRedraw, loadOrder, drawCover } from '../lib/frames.js';
 
 const pad = (n) => String(n).padStart(4, '0');
 
@@ -45,15 +45,17 @@ export async function initHero(root, base) {
     canvas.height = Math.round(canvas.clientHeight * dpr);
     draw(current);
   };
+  let shown = -1;
   function draw(i) {
     const j = nearestLoaded(i, loaded);
     if (j < 0) return;
+    shown = j;
     drawCover(ctx, imgs[j], canvas.width, canvas.height);
   }
   const load = (i) => new Promise((res) => {
     const im = new Image();
     im.decoding = 'async';
-    im.onload = () => { imgs[i] = im; loaded[i] = true; if (Math.abs(i - current) < 3) draw(current); res(); };
+    im.onload = () => { imgs[i] = im; loaded[i] = true; if (needsRedraw(current, loaded, shown)) draw(current); res(); };
     im.onerror = res;
     im.src = `${base}frames/${kind}/${pad(i + 1)}.webp`;
   });

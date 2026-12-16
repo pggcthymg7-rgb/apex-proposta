@@ -29,3 +29,12 @@ test('foco interpola entre chaves e satura nas pontas', () => {
   expect(focusAt(0.75, keys)).toBeCloseTo(0.6);
   expect(focusAt(2, keys)).toBe(0.5);
 });
+
+import { needsRedraw } from '../src/lib/frames.js';
+test('redesenha quando chega um quadro mais próximo do atual (não só ±3)', () => {
+  const loaded = [true, false, false, false, false, false, false, false, false, false, true];
+  // mostrando o 10 (mais próximo de 6); chega o 7 → deve redesenhar
+  const after = [...loaded]; after[7] = true;
+  expect(needsRedraw(6, after, 10)).toBe(true);
+  expect(needsRedraw(6, loaded, 10)).toBe(false);
+});

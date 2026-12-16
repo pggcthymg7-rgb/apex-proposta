@@ -1,4 +1,5 @@
 :root {
+  --tb: 0px;
   --c-ink: #0b0b0a;
   --c-ink-2: #151513;
   --c-ink-3: #22221f;
@@ -20,3 +21,5 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --banner-h: 0px;
 }
+
+@supports (height: 100lvh) { :root { --tb: calc(100lvh - 100svh); } }
