@@ -21,12 +21,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mute { color: var(--c-mute); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* Faixa de proposta */
-.concept-banner {
-  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--banner-h);
-  display: grid; place-items: center; font-size: 10px;
-  background: var(--c-amber); color: var(--c-ink);
-}
 
 /* Header */
 .site-header {

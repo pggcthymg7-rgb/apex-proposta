@@ -18,5 +18,5 @@
   --radius-xl: clamp(28px, 4vw, 56px);
   --radius: 18px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --banner-h: 26px;
+  --banner-h: 0px;
 }

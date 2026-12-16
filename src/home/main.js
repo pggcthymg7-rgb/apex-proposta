@@ -1,12 +1,22 @@
 import '../styles/base.css';
 import '../styles/home.css';
 import { initScroll } from '../ui/scroll.js';
-import { mountBanner } from '../ui/banner.js';
 import { mountHeader } from '../ui/header.js';
 import { bindDemoCtas } from '../ui/demo-cta.js';
+import { heroMarkup, initHero } from './hero.js';
 
 const BASE = import.meta.env.BASE_URL;
+const app = document.getElementById('app');
+app.innerHTML = heroMarkup();
+
 mountHeader(BASE);
-mountBanner();
 bindDemoCtas();
-initScroll();
+const { lenis } = initScroll();
+initHero(app.querySelector('.hero'), BASE);
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || !lenis) return;
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -70 }); }
+});
